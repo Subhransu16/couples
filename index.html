@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For My Valentine ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+        font-family:"Poppins",sans-serif;
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(135deg,#ffdde1 0%,#f5c0d4 40%,#ff9acb 100%);
+        color:#fff;overflow:hidden;padding:30px;text-align:center
+    }
+
+    .container{
+        width:100%;max-width:680px;background:linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.06));
+        border-radius:20px;padding:36px;border:1px solid rgba(255,255,255,0.12);
+        box-shadow:0 10px 40px rgba(0,0,0,0.18), 0 6px 18px rgba(255,255,255,0.04);
+        backdrop-filter:blur(8px);animation:pop .6s ease;position:relative;overflow:hidden
+    }
+
+    h1{font-family:'Playfair Display',serif;font-weight:700;font-size:36px;margin-bottom:14px;color:#fff;text-shadow:0 6px 20px rgba(255,100,160,0.15)}
+    p.lead{font-size:18px;opacity:0.95;margin-bottom:22px}
+
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+    button{cursor:pointer;border:0;padding:12px 22px;border-radius:999px;font-weight:600;transition:transform .18s ease,box-shadow .18s ease}
+    button:active{transform:scale(.98)}
+
+    .yes{background:linear-gradient(90deg,#fff 0%,#ffeef6 100%);color:#ff2b88;box-shadow:0 8px 24px rgba(255,50,120,0.14)}
+    .no{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:0;outline:none;margin:8px 0;background:rgba(255,255,255,0.06);color:#fff}
+
+    .emoji-large{font-size:48px;margin-bottom:6px}
+    .message{line-height:1.45;color:#fff}
+
+    @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+
+    /* floating hearts */
+    .heart{position:absolute;width:26px;height:26px;background:linear-gradient(180deg,#ff6aa7,#ff2b88);transform:rotate(-45deg);border-radius:5px}
+    .heart:before,.heart:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:inherit}
+    .heart:before{top:-13px;left:0}
+    .heart:after{left:13px;top:0}
+
+    @keyframes rise{0%{transform:translateY(0) rotate(-45deg) scale(.9);opacity:1}100%{transform:translateY(-420px) rotate(-45deg) scale(.6);opacity:0}}
+
+    /* confetti */
+    .confetti{position:fixed;width:10px;height:14px;border-radius:2px;pointer-events:none;will-change:transform}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <div class="emoji-large">💖</div>
+    <h1>Hi My Love</h1>
+    <p class="lead">A little surprise — click the buttons and enjoy ✨</p>
+    <div class="actions" id="startActions">
+        <button class="yes" id="startYes">Let's go 💕</button>
+        <button class="no" id="startNo">Surprise me 🙈</button>
+    </div>
+</div>
+
+<script>
+const app = document.getElementById('app');
+const startYes = document.getElementById('startYes');
+const startNo = document.getElementById('startNo');
+
+// small helper to spawn floating hearts inside container
+function spawnHeart(xPercent){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    const size = 12 + Math.random()*28;
+    el.style.width = size+'px'; el.style.height = size+'px';
+    el.style.left = (xPercent || (20+Math.random()*60)) + '%';
+    el.style.bottom = '-20px';
+    el.style.opacity = Math.random();
+    el.style.animation = `rise ${4+Math.random()*4}s linear forwards`;
+    el.style.transform = 'rotate(-45deg)';
+    app.appendChild(el);
+    setTimeout(()=> el.remove(), 9000);
+}
+
+// gentle background hearts loop
+setInterval(()=> spawnHeart(), 500);
+
+startYes.addEventListener('click', ()=> showQuestion1());
+startNo.addEventListener('mouseover', ()=>{
+    // playful dodge effect
+    const rect = app.getBoundingClientRect();
+    startNo.style.transform = `translate(${(Math.random()*120-60)}px, ${(Math.random()*80-40)}px)`;
+});
+
+function showQuestion1(){
+    app.innerHTML = `
+        <div class="emoji-large">💕</div>
+        <h1>Will you be my Valentine?</h1>
+        <p class="message">Say yes and let's make memories together.</p>
+        <div class="actions">
+            <button class="yes" id="yes1">Yes 💖</button>
+            <button class="no" id="no1">No 🙈</button>
+        </div>
+    `;
+    document.getElementById('yes1').addEventListener('click', valentineYes);
+    const no1 = document.getElementById('no1');
+    no1.addEventListener('mouseover', ()=>{
+        no1.style.transform = `translate(${(Math.random()*180-90)}px, ${(Math.random()*120-60)}px)`;
+    });
+}
+
+function valentineYes(){
+    app.innerHTML = `
+        <div class="emoji-large">💍</div>
+        <h1>Will you marry me?</h1>
+        <p class="message">A lifetime sounds perfect with you.</p>
+        <div class="actions">
+            <button class="yes" id="yes2">Yes 😍</button>
+            <button class="no" id="no2">No 😶</button>
+        </div>
+        <div id="sadText" style="margin-top:10px;color:rgba(255,255,255,0.9)"></div>
+    `;
+    document.getElementById('yes2').addEventListener('click', marryYes);
+    const no2 = document.getElementById('no2');
+    const sad = document.getElementById('sadText');
+    no2.addEventListener('mouseover', ()=>{
+        sad.textContent = "Don't be shy — I'm nervous too 😅";
+        no2.style.transform = `translate(${(Math.random()*220-110)}px, ${(Math.random()*160-80)}px)`;
+    });
+}
+
+function marryYes(){
+    app.innerHTML = `
+        <div class="emoji-large">👶👶</div>
+        <h1>How many kids do you want?</h1>
+        <input type="number" id="kids" placeholder="Minimum 2">
+        <div class="actions"><button class="yes" id="kidsNext">Next ➡️</button></div>
+    `;
+    document.getElementById('kidsNext').addEventListener('click', kidsNext);
+}
+
+function kidsNext(){
+    const kids = Number(document.getElementById('kids').value || 0);
+    if (kids < 2){ alert('At least 2 kids please 😄'); return; }
+    app.innerHTML = `
+        <div class="emoji-large">🥺</div>
+        <h1>What do you like in me?</h1>
+        <textarea id="like" placeholder="Tell me something sweet..."></textarea>
+        <div class="actions"><button class="yes" id="submitLove">Submit 💌</button></div>
+    `;
+    document.getElementById('submitLove').addEventListener('click', final);
+}
+
+function final(){
+    app.innerHTML = `
+        <div class="emoji-large">💞</div>
+        <h1>Thank You My Love</h1>
+        <p class="message">You make every day brighter. I promise to love you more, forever ✨</p>
+        <p style="margin-top:12px;opacity:0.95">💞 Yours forever 💞</p>
+    `;
+    // burst confetti
+    burstConfetti();
+}
+
+// confetti simple burst
+function burstConfetti(){
+    const colors = ['#FF2B88','#FFD166','#FF9ACB','#FFD1E6','#FF7AB6','#FF6A88'];
+    for (let i=0;i<60;i++){
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.left = Math.random()*100+'%';
+        c.style.top = Math.random()*40+'%';
+        document.body.appendChild(c);
+        const dx = (Math.random()*2-1)*80;
+        const dy = Math.random()*300+120;
+        const rot = Math.random()*720;
+        c.animate([
+            {transform:`translate(0,0) rotate(0deg)`, opacity:1},
+            {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}
+        ],{duration:1600+Math.random()*1200,easing:'cubic-bezier(.2,.7,.2,1)'});
+        setTimeout(()=> c.remove(), 3000);
+    }
+}
+
+// subtle hearts still spawn when user hovers container
+app.addEventListener('mousemove', (e)=>{
+    if (Math.random() < 0.08) spawnHeart((e.offsetX / app.clientWidth)*100);
+});
+
+</script>
+
+</body>
+</html>
